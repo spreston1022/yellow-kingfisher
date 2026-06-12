@@ -1,0 +1,45 @@
+{
+  "policies": [
+    {
+      "handler": {
+        "export": "MockApiInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {}
+      },
+      "name": "mock-api-inbound",
+      "policyType": "mock-api-inbound"
+    },
+    {
+      "name": "mcp-upstream-sentry",
+      "policyType": "mcp-token-exchange-inbound",
+      "handler": {
+        "module": "$import(@zuplo/runtime/mcp-gateway)",
+        "export": "McpTokenExchangeInboundPolicy",
+        "options": {
+          "id": "sentry",
+          "displayName": "Sentry",
+          "summary": "Sentry remote MCP server, federated via the gateway.",
+          "protectedResourceMetadataUrl": "https://mcp.sentry.dev/.well-known/oauth-protected-resource/mcp",
+          "authMode": "user-oauth",
+          "scopes": [],
+          "clientRegistration": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    {
+      "name": "entra-inbound",
+      "policyType": "mcp-entra-oauth-inbound",
+      "handler": {
+        "module": "$import(@zuplo/runtime/mcp-gateway)",
+        "export": "McpEntraOAuthInboundPolicy",
+        "options": {
+          "tenantId": "$env(ENTRA_TENANT_ID)",
+          "clientId": "$env(ENTRA_CLIENT_ID)",
+          "clientSecret": "$env(ENTRA_CLIENT_SECRET)"
+        }
+      }
+    }
+  ]
+}
